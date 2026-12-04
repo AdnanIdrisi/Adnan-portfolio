@@ -26,8 +26,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Kodr Loveable',
     tagline: 'AI Agent Coding Sandbox',
     summary:
-      'A full-stack AI coding agent platform modeled after Lovable that orchestrates multi-step file planning, editing, and testing inside isolated Kubernetes preview pods.',
-    technicalHighlight: 'LangGraph tool-calling loop + Kubernetes pod router with Zod-validated filesystem tools',
+      'AI coding agent modeled after Lovable that plans, writes, and tests multi-file apps inside Kubernetes preview pods.',
+    technicalHighlight: 'LangGraph tool-calling loop + Kubernetes pod router',
     year: '2026',
     role: 'Full Stack Developer',
     repoUrl: 'https://github.com/AdnanIdrisi/kodr-loveable',
@@ -71,8 +71,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'RepoLens',
     tagline: 'AI-Powered Code Intelligence Platform',
     summary:
-      'Embedding-free code intelligence platform combining Tree-sitter AST dependency graphs and Okapi BM25 ranking with verified Gemini source citations.',
-    technicalHighlight: 'Sub-2-second repository indexing without a vector database via AST + Okapi BM25',
+      'Embedding-free code intelligence using Tree-sitter AST dependency graphs and Okapi BM25 with verified Gemini citations.',
+    technicalHighlight: 'Sub-2s repository indexing without a vector database',
     year: '2026',
     role: 'Architect & Full Stack Developer',
     repoUrl: 'https://github.com/AdnanIdrisi/repolens',
@@ -117,8 +117,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Aether Whiteboard Agent',
     tagline: 'Visual Architect & AI Excalidraw Agent',
     summary:
-      'An AI visual architecture assistant that dual-streams written Markdown explanations and live node-by-node Excalidraw diagrams over Server-Sent Events.',
-    technicalHighlight: 'Dual-stream SSE (Markdown + Excalidraw nodes) with Web Speech dictation & async TTS',
+      'Dual-streams Markdown explanations and live node-by-node Excalidraw diagrams over SSE with voice dictation.',
+    technicalHighlight: 'Dual-stream SSE (Markdown + Excalidraw) & Web Speech API',
     year: '2026',
     role: 'Full Stack Developer',
     repoUrl: 'https://github.com/AdnanIdrisi/aether-whiteboard-agent',
@@ -161,8 +161,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Creator Support Platform',
     tagline: 'Creator Tipping & Supporter Platform',
     summary:
-      'A buy-me-a-coffee style full-stack platform enabling supporters to back creators through Razorpay checkout, JWT authentication, and Redis caching.',
-    technicalHighlight: 'Razorpay order verification, ioredis caching, and Recharts creator analytics',
+      'Buy-me-a-coffee style platform with Razorpay checkout, JWT auth, Redis caching, and creator analytics.',
+    technicalHighlight: 'Razorpay verification, ioredis caching & Recharts analytics',
     year: '2026',
     role: 'Full Stack Developer',
     repoUrl: 'https://github.com/AdnanIdrisi/creator-support-platform',

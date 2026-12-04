@@ -20,16 +20,16 @@ function ProjectPreviewFrame({ project }: { project: ProjectItem }) {
         <span className="font-mono-meta text-[var(--text-secondary)]">{project.year}</span>
       </div>
 
-      <div className="my-auto flex flex-col items-center justify-center py-8 text-center">
+      <div className="my-auto flex flex-col items-center justify-center py-6 text-center">
         <ImageIcon
-          className="mb-3 h-7 w-7 text-[var(--text-secondary)] transition-transform duration-300 group-hover:scale-105"
+          className="mb-3 h-6 w-6 text-[var(--text-secondary)]/80 transition-transform duration-300 group-hover:scale-105"
           aria-hidden="true"
         />
-        <p className="font-display text-3xl text-[var(--text-primary)] sm:text-4xl">
+        <p className="font-display text-3xl tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
           {project.title}
         </p>
-        <p className="mt-2 max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-          {project.screenshotNote}
+        <p className="font-mono-meta mt-2 text-[11px] text-[var(--text-secondary)]">
+          Screenshot Slot · 16:10
         </p>
       </div>
 
@@ -87,8 +87,8 @@ function ProjectMetaBlock({
           </p>
         </div>
 
-        <p className="mt-6 font-mono-meta text-[11px] leading-relaxed text-[var(--text-secondary)]">
-          {project.stack.slice(0, 6).join(' · ')}
+        <p className="mt-5 font-mono-meta text-[11px] leading-relaxed text-[var(--text-secondary)]">
+          {project.stack.slice(0, 4).join(' · ')}
         </p>
       </div>
 
@@ -185,7 +185,7 @@ export function SelectedProjects({ onSelectProject, reducedMotion }: SelectedPro
             return (
               <article
                 key={project.slug}
-                className="project-row group grid grid-cols-1 items-center gap-8 py-14 first:pt-2 last:pb-2 lg:grid-cols-12 lg:gap-14 lg:py-20"
+                className="project-row group grid grid-cols-1 items-center gap-8 py-12 first:pt-2 last:pb-2 lg:grid-cols-12 lg:gap-14 lg:py-16"
               >
                 <a
                   href={`/projects/${project.slug}`}

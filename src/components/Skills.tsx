@@ -16,9 +16,6 @@ export function Skills() {
           >
             Technical stack.
           </h2>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
-            Technologies used across production web apps, distributed APIs, and AI developer tools.
-          </p>
         </div>
 
         <div className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] lg:col-span-8 lg:border-t-0">

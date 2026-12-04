@@ -20,14 +20,14 @@ export const PROFILE = {
   wordmark: 'Adnan',
   name: 'Mohammad Adnan Idrisi',
   shortName: 'Adnan Idrisi',
-  positioning: 'Full Stack Developer | Software Engineer',
-  headline: 'Building thoughtful software, from complex backend systems to intuitive digital experiences.',
+  positioning: 'Full Stack Developer',
+  headline: 'Thoughtful software, from backend systems to crisp interfaces.',
   heroIntro:
-    'MERN & TypeScript engineer focused on AI developer tooling, static code analysis, and high-throughput APIs. B.Tech CSE & AI graduate from AKTU Lucknow.',
+    'MERN & TypeScript engineer building AI developer tools, static code intelligence, and high-throughput APIs.',
   aboutLead:
-    'I enjoy working at the boundary where backend architecture meets clean, responsive interfaces—whether that means orchestrating multi-step LangGraph agents inside Kubernetes pods or tuning database queries for throughput.',
+    'I build at the intersection of backend architecture and clean UI—orchestrating LangGraph agents in Kubernetes pods, indexing codebases with AST + BM25, and tuning APIs for throughput.',
   aboutBody:
-    'My recent work centers on developer tools and real-time web systems: an embedding-free AST + BM25 code intelligence engine, a dual-stream Excalidraw AI whiteboard agent, and sandboxed code generation. Outside of product engineering, I have solved 400+ algorithmic problems on LeetCode.',
+    'B.Tech CSE & AI graduate (AKTU, 8.1 CGPA) with 400+ LeetCode problems solved and two hackathon wins.',
   resumePath: '/Adnan_Idrisi_Resume.pdf',
   email: 'mohammadadnanfaiz@gmail.com',
   links: {
@@ -41,11 +41,11 @@ export const PROFILE = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Frontend Engineering',
-    items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'React Router', 'Redux Toolkit', 'TanStack Query', 'Tailwind CSS', 'HTML5 / CSS3'],
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'TanStack Query', 'Tailwind CSS'],
   },
   {
     category: 'Backend Engineering',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'WebSockets', 'Server-Sent Events', 'Microservices', 'JWT & OAuth', 'Razorpay', 'Go (APIs)'],
+    items: ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'SSE', 'JWT & OAuth', 'Razorpay', 'Go'],
   },
   {
     category: 'Databases',
@@ -53,52 +53,49 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'DevOps and Cloud',
-    items: ['Docker', 'Kubernetes', 'AWS', 'Linux', 'GitHub Actions', 'CI/CD', 'Git & GitHub'],
+    items: ['Docker', 'Kubernetes', 'AWS', 'Linux', 'GitHub Actions', 'CI/CD'],
   },
   {
     category: 'AI and Development Tools',
-    items: ['LangChain', 'LangGraph', 'RAG', 'MCP', 'Gemini API', 'Tree-sitter AST', 'Vitest', 'Postman', 'Figma'],
+    items: ['LangChain', 'LangGraph', 'RAG', 'MCP', 'Gemini API', 'Tree-sitter AST', 'Vitest'],
   },
 ];
 
 export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   {
-    period: 'July 2026 — Present',
+    period: 'Jul 2026 — Present',
     title: 'Full Stack Developer Bootcamp',
-    organization: 'KODR Bootcamp · Bhopal, Madhya Pradesh',
-    detail: 'Intensive full-stack engineering focused on production MERN systems, agentic tooling, and cloud-native workflows.',
+    organization: 'KODR Bootcamp · Bhopal',
+    detail: 'Production MERN systems, agentic tooling, and cloud-native workflows.',
   },
   {
-    period: 'July 2025 — August 2025',
-    title: 'Cloud Computing & AWS Hands-on Training',
-    organization: 'On-campus Training · Lucknow, Uttar Pradesh',
-    detail: 'Practical training in AWS core infrastructure, compute, storage, and deployment workflows.',
+    period: 'Jul — Aug 2025',
+    title: 'Cloud Computing & AWS Training',
+    organization: 'On-campus Training · Lucknow',
+    detail: 'Hands-on AWS compute, storage, and deployment architecture.',
   },
   {
-    period: 'Aug 2022 — Jun 2026',
-    title: 'B.Tech in Computer Science Engineering & AI',
-    organization: 'Dr. A.P.J. Abdul Kalam Technical University, Lucknow',
-    detail: 'Honors Degree in Cyber Security · CGPA: 8.1.',
+    period: '2022 — 2026',
+    title: 'B.Tech CSE & AI (Honors in Cyber Security)',
+    organization: 'AKTU Lucknow',
+    detail: 'CGPA: 8.1',
   },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    label: 'Hackathon · 1st Place',
-    title: 'HackVerse Winner — NotifyHub',
-    detail:
-      'Won HackVerse (by KODR Bootcamp & Sheryians Coding School) for Problem Statement 04: "Managing Notifications Across Web Applications".',
+    label: '1st Place · Hackathon',
+    title: 'HackVerse — NotifyHub',
+    detail: 'Won Problem Statement 04 ("Managing Notifications Across Web Applications") by KODR & Sheryians.',
   },
   {
-    label: 'Performance · 50K+ req/sec',
-    title: 'Last Server Standing Winner',
-    detail:
-      'Built and optimized e-commerce APIs using Go and SQLite, reaching 50K+ requests/second through query and runtime optimization.',
+    label: '50K+ req/sec · Winner',
+    title: 'Last Server Standing',
+    detail: 'Built and optimized Go + SQLite e-commerce APIs past 50K+ requests/second.',
   },
   {
-    label: 'Algorithms · 400+ Solved',
-    title: 'LeetCode Problem Solving',
-    detail:
-      'Solved 400+ problems across arrays, strings, recursion, dynamic programming, graphs, and trees.',
+    label: '400+ Solved',
+    title: 'LeetCode DSA',
+    detail: 'Consistent problem solving across graphs, DP, trees, and sliding window patterns.',
   },
 ];

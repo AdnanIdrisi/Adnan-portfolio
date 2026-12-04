@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm Editorial Palette */
-  --bg-primary: #F5F2EB;
-  --bg-secondary: #EAE5DA;
-  --bg-elevated: #FAF8F3;
-  --text-primary: #24251F;
-  --text-secondary: #77766D;
-  --accent: #A65F45;
-  --accent-hover: #8E4E37;
-  --border-subtle: #DCD6CA;
-  --border-strong: #C5BDB0;
+  /* Refined Warm Editorial Palette */
+  --bg-primary: #F7F5F0;
+  --bg-secondary: #EFECE4;
+  --bg-elevated: #FCFBF8;
+  --text-primary: #181816;
+  --text-secondary: #5E5C54;
+  --accent: #9E472A;
+  --accent-hover: #823820;
+  --border-subtle: #E2DDD3;
+  --border-strong: #C8C0B2;
 
   /* Typography */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Newsreader', 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Fluid Scale */
-  --text-display: clamp(2.85rem, 5.8vw, 5.15rem);
-  --text-h2: clamp(2rem, 3.5vw, 3.15rem);
-  --text-h3: clamp(1.375rem, 2.1vw, 1.85rem);
-  --text-body: 1.0625rem;
-  --text-meta: 0.75rem;
+  --text-display: clamp(2.65rem, 5.2vw, 4.75rem);
+  --text-h2: clamp(1.85rem, 3.2vw, 2.85rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
+  --text-body: 1rem;
+  --text-meta: 0.72rem;
 
   /* Layout & Radii */
-  --container-max: 1380px;
-  --gutter-x: clamp(1.25rem, 4vw, 3.75rem);
+  --container-max: 1320px;
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
   --radius-sm: 2px;
   --radius-md: 4px;
 
@@ -75,6 +75,7 @@
 
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 .font-mono-meta {

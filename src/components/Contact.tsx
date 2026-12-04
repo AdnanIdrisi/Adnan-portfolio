@@ -15,12 +15,8 @@ export function Contact() {
             id="contact-heading"
             className="font-display mt-3 text-[length:var(--text-h2)] leading-[1.06] tracking-[-0.02em] text-[var(--text-primary)]"
           >
-            Available for full-stack roles and engineering collaborations.
+            Let&apos;s build something together.
           </h2>
-          <p className="mt-4 max-w-xl text-[length:var(--text-body)] leading-relaxed text-[var(--text-secondary)]">
-            If you are hiring for a full-stack or backend-leaning product role—or want to talk about
-            developer tooling and AI systems—reach out directly by email.
-          </p>
         </div>
 
         <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
