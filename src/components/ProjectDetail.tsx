@@ -3,18 +3,17 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Image as ImageIcon } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/projects';
-import { ArchitectureDiagram } from './ArchitectureDiagram';
 
 interface ProjectDetailProps {
   project: ProjectItem;
-  onClose: () => void;
+  onReturnToProjects: () => void;
   onNavigateProject: (slug: string) => void;
   reducedMotion: boolean;
 }
 
 export function ProjectDetail({
   project,
-  onClose,
+  onReturnToProjects,
   onNavigateProject,
   reducedMotion,
 }: ProjectDetailProps) {
@@ -25,18 +24,16 @@ export function ProjectDetail({
   const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
 
-  // Focus heading on view change & scroll to top
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     headingRef.current?.focus({ preventScroll: true });
   }, [project.slug]);
 
-  // Keyboard support: Esc to close, Left/Right arrows for prev/next
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onReturnToProjects();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         onNavigateProject(prevProject.slug);
@@ -47,7 +44,7 @@ export function ProjectDetail({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose, onNavigateProject, prevProject.slug, nextProject.slug]);
+  }, [onReturnToProjects, onNavigateProject, prevProject.slug, nextProject.slug]);
 
   useGSAP(
     () => {
@@ -56,7 +53,7 @@ export function ProjectDetail({
         y: 18,
         opacity: 0,
         duration: 0.5,
-        stagger: 0.06,
+        stagger: 0.055,
         ease: 'power3.out',
         clearProps: 'transform',
       });
@@ -70,18 +67,18 @@ export function ProjectDetail({
       aria-labelledby="detail-heading"
       className="container-editorial py-10 sm:py-16"
     >
-      {/* 1. Header bar */}
-      <div className="detail-reveal flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
+      {/* 12. Return to projects + index + 11. Prev/Next */}
+      <div className="detail-reveal flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
         <button
           type="button"
-          onClick={onClose}
-          className="link-underline inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-sm font-medium text-[var(--ink-primary)]"
+          onClick={onReturnToProjects}
+          className="link-underline inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-sm font-medium text-[var(--text-primary)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>All work</span>
+          <span>Return to projects</span>
         </button>
 
-        <span className="font-mono-meta text-[var(--ink-secondary)]">
+        <span className="font-mono-meta text-[var(--text-secondary)]">
           {project.index} / 0{PROJECTS.length}
         </span>
 
@@ -90,7 +87,7 @@ export function ProjectDetail({
             type="button"
             onClick={() => onNavigateProject(prevProject.slug)}
             aria-label={`Previous project: ${prevProject.title}`}
-            className="link-underline inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono-meta text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="link-underline inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono-meta text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Prev</span>
@@ -99,7 +96,7 @@ export function ProjectDetail({
             type="button"
             onClick={() => onNavigateProject(nextProject.slug)}
             aria-label={`Next project: ${nextProject.title}`}
-            className="link-underline inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono-meta text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="link-underline inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono-meta text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <span>Next</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -107,71 +104,90 @@ export function ProjectDetail({
         </div>
       </div>
 
-      {/* 2. Title block */}
+      {/* 1. Project title and introduction */}
       <header className="detail-reveal py-10 sm:py-14">
-        <p className="font-mono-meta text-[var(--accent)]">{project.subtitle}</p>
+        <p className="font-mono-meta text-[var(--accent)]">{project.tagline}</p>
         <h1
           id="detail-heading"
           ref={headingRef}
           tabIndex={-1}
-          className="font-display mt-3 text-[length:var(--text-display)] leading-[1.0] tracking-[-0.025em] text-[var(--ink-primary)] focus:outline-none"
+          className="font-display mt-3 text-[length:var(--text-display)] leading-[1.0] tracking-[-0.025em] text-[var(--text-primary)] focus:outline-none"
         >
           {project.title}
         </h1>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--ink-secondary)] sm:text-xl">
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl">
           {project.summary}
         </p>
 
-        <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-4">
-          <div>
-            <dt className="font-mono-meta text-[var(--ink-tertiary)]">Role</dt>
-            <dd className="mt-1 text-sm font-medium text-[var(--ink-primary)]">{project.role}</dd>
+        {/* 3. GitHub and verified demo links + metadata */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-y border-[var(--border-subtle)] py-5">
+          <dl className="flex flex-wrap gap-x-10 gap-y-4">
+            <div>
+              <dt className="font-mono-meta text-[var(--text-secondary)]">Role</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">{project.role}</dd>
+            </div>
+            <div>
+              <dt className="font-mono-meta text-[var(--text-secondary)]">Year</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">{project.year}</dd>
+            </div>
+            <div>
+              <dt className="font-mono-meta text-[var(--text-secondary)]">Repository</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+                {project.demoUrl ? 'Source & Live Demo' : 'GitHub Source'}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text-primary)] px-4 py-2.5 text-sm font-medium text-[var(--bg-primary)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
+            >
+              <Code2 className="h-4 w-4" aria-hidden="true" />
+              <span>GitHub Repository</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors duration-200 hover:border-[var(--text-primary)]"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
-          <div>
-            <dt className="font-mono-meta text-[var(--ink-tertiary)]">Year</dt>
-            <dd className="mt-1 text-sm font-medium text-[var(--ink-primary)]">{project.year}</dd>
-          </div>
-          <div>
-            <dt className="font-mono-meta text-[var(--ink-tertiary)]">Status</dt>
-            <dd className="mt-1 text-sm font-medium text-[var(--ink-primary)]">{project.status}</dd>
-          </div>
-          <div>
-            <dt className="font-mono-meta text-[var(--ink-tertiary)]">Primary Stack</dt>
-            <dd className="mt-1 text-sm font-medium text-[var(--ink-primary)]">
-              {project.stack.slice(0, 3).join(', ')}
-            </dd>
-          </div>
-        </dl>
+        </div>
       </header>
 
-      {/* 3. Hero media placeholder */}
-      <figure className="detail-reveal mb-14">
-        <div className="flex aspect-video w-full flex-col items-center justify-center rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center">
-          <ImageIcon className="mb-3 h-7 w-7 text-[var(--ink-tertiary)]" aria-hidden="true" />
-          <p className="font-mono-meta text-[var(--accent)]">
-            {project.mediaPlaceholder.aspectLabel}
-          </p>
-          <p className="mt-2 max-w-md text-sm font-medium text-[var(--ink-primary)]">
-            {project.mediaPlaceholder.caption}
-          </p>
-          <p className="mt-1 max-w-lg text-xs text-[var(--ink-secondary)]">
-            {project.mediaPlaceholder.suggestedAsset}
+      {/* 2. Large project preview */}
+      <figure className="detail-reveal mb-16">
+        <div className="flex aspect-video w-full flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-8 text-center">
+          <ImageIcon className="mb-3 h-7 w-7 text-[var(--text-secondary)]" aria-hidden="true" />
+          <p className="font-mono-meta text-[var(--accent)]">Project Preview · {project.title}</p>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.screenshotNote}
           </p>
         </div>
       </figure>
 
-      {/* 4. Two-column body */}
+      {/* Editorial two-column case study */}
       <div className="detail-reveal grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Sticky left metadata & links */}
+        {/* Sticky left column: 7. Technology stack */}
         <aside className="lg:col-span-4">
-          <div className="lg:sticky lg:top-24 space-y-8 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/45 p-6">
+          <div className="lg:sticky lg:top-24 space-y-6 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45 p-6">
             <div>
-              <h2 className="font-mono-meta text-[var(--ink-tertiary)]">Stack</h2>
+              <h2 className="font-mono-meta text-[var(--text-secondary)]">Technology Stack</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
+                    className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
                   >
                     {tech}
                   </li>
@@ -179,108 +195,143 @@ export function ProjectDetail({
               </ul>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-6">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-between rounded-[var(--radius-sm)] bg-[var(--ink-primary)] px-4 py-3 text-sm font-medium text-[var(--bg-paper)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Code2 className="h-4 w-4" aria-hidden="true" />
-                  <span>View source</span>
-                </span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-3 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors duration-200 hover:border-[var(--ink-primary)]"
-                >
-                  <span>Live demo</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
+            <div className="border-t border-[var(--border-subtle)] pt-5">
+              <p className="font-mono-meta text-[11px] text-[var(--text-secondary)]">
+                Technical Highlight
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
+                {project.technicalHighlight}
+              </p>
             </div>
 
-            <p className="font-mono-meta text-[11px] text-[var(--ink-tertiary)]">
-              Keys: Esc to close · ← / → switch project
+            <p className="border-t border-[var(--border-subtle)] pt-4 font-mono-meta text-[11px] text-[var(--text-secondary)]">
+              Esc to return · ← / → switch project
             </p>
           </div>
         </aside>
 
-        {/* Right story column */}
-        <div className="space-y-10 lg:col-span-8">
-          <section aria-labelledby="story-problem">
-            <h2 id="story-problem" className="font-mono-meta text-[var(--ink-tertiary)]">
-              01 · The Problem
+        {/* Right column: 4. Overview, 5. Problem & Solution, 6. Features, 8. Architecture, 10. Decisions */}
+        <div className="space-y-12 lg:col-span-8">
+          <section aria-labelledby="cs-overview">
+            <h2 id="cs-overview" className="font-mono-meta text-[var(--accent)]">
+              01 · Project Overview
             </h2>
-            <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]">
-              {project.story.problem}
+            <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--text-primary)]">
+              {project.overview}
             </p>
           </section>
 
-          <section aria-labelledby="story-how">
-            <h2 id="story-how" className="font-mono-meta text-[var(--ink-tertiary)]">
-              02 · How It Works
-            </h2>
-            <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]">
-              {project.story.howItWorks}
-            </p>
+          <section aria-labelledby="cs-problem-solution" className="grid grid-cols-1 gap-8 border-t border-[var(--border-subtle)] pt-10 sm:grid-cols-2">
+            <div>
+              <h2 id="cs-problem-solution" className="font-mono-meta text-[var(--text-secondary)]">
+                02 · Problem
+              </h2>
+              <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--text-primary)]">
+                {project.problem}
+              </p>
+            </div>
+            <div>
+              <h3 className="font-mono-meta text-[var(--text-secondary)]">03 · Solution</h3>
+              <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--text-primary)]">
+                {project.solution}
+              </p>
+            </div>
           </section>
 
-          <section aria-labelledby="story-decisions">
-            <h2 id="story-decisions" className="font-mono-meta text-[var(--ink-tertiary)]">
-              03 · Key Engineering Decisions
+          <section aria-labelledby="cs-features" className="border-t border-[var(--border-subtle)] pt-10">
+            <h2 id="cs-features" className="font-mono-meta text-[var(--accent)]">
+              04 · Key Features
             </h2>
-            <ul className="mt-4 space-y-3 border-l border-[var(--border-strong)] pl-5">
-              {project.story.decisions.map((decision) => (
+            <ul className="mt-4 space-y-3 border-l-2 border-[var(--border-strong)] pl-5">
+              {project.features.map((feat) => (
                 <li
-                  key={decision}
-                  className="text-[length:var(--text-body)] leading-relaxed text-[var(--ink-secondary)]"
+                  key={feat}
+                  className="text-[length:var(--text-body)] leading-relaxed text-[var(--text-primary)]"
                 >
-                  {decision}
+                  {feat}
                 </li>
               ))}
             </ul>
           </section>
 
-          <section aria-labelledby="story-next">
-            <h2 id="story-next" className="font-mono-meta text-[var(--ink-tertiary)]">
-              04 · What I&apos;d Do Next
+          <section aria-labelledby="cs-architecture" className="border-t border-[var(--border-subtle)] pt-10">
+            <h2 id="cs-architecture" className="font-mono-meta text-[var(--accent)]">
+              05 · Architecture &amp; Engineering Details
             </h2>
-            <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]">
-              {project.story.nextSteps}
-            </p>
+            <ul className="mt-4 space-y-3">
+              {project.architectureDetails.map((detail) => (
+                <li
+                  key={detail}
+                  className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/35 px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)]"
+                >
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="cs-decisions" className="border-t border-[var(--border-subtle)] pt-10">
+            <h2 id="cs-decisions" className="font-mono-meta text-[var(--accent)]">
+              06 · Challenges &amp; Engineering Decisions
+            </h2>
+            <ul className="mt-4 space-y-3 border-l-2 border-[var(--accent)] pl-5">
+              {project.engineeringDecisions.map((item) => (
+                <li
+                  key={item}
+                  className="text-[length:var(--text-body)] leading-relaxed text-[var(--text-secondary)]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 9. Application screenshots area */}
+          <section aria-labelledby="cs-screenshots" className="border-t border-[var(--border-subtle)] pt-10">
+            <h2 id="cs-screenshots" className="font-mono-meta text-[var(--text-secondary)]">
+              07 · Application Screenshots
+            </h2>
+            <div className="mt-4 rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-secondary)]/30 p-6">
+              <p className="text-sm text-[var(--text-secondary)]">
+                No screenshots are currently stored in the repository. Add verified captures to{' '}
+                <code className="font-mono text-xs text-[var(--text-primary)]">
+                  public/media/{project.slug}/
+                </code>{' '}
+                to display them here.
+              </p>
+            </div>
           </section>
         </div>
       </div>
 
-      {/* 5. Architecture SVG block */}
-      <section className="detail-reveal mt-16">
-        <ArchitectureDiagram title={project.diagram.title} nodes={project.diagram.nodes} />
-      </section>
+      {/* 11. Previous and next project navigation */}
+      <footer className="detail-reveal mt-20 grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-10 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => onNavigateProject(prevProject.slug)}
+          className="group flex cursor-pointer items-center justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/35 p-6 text-left transition-colors duration-200 hover:border-[var(--border-strong)]"
+        >
+          <div>
+            <span className="font-mono-meta text-[var(--text-secondary)]">Previous Project</span>
+            <p className="font-display mt-1 text-2xl text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+              {prevProject.title}
+            </p>
+          </div>
+          <ArrowLeft className="h-5 w-5 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]" aria-hidden="true" />
+        </button>
 
-      {/* 6. Next-project teaser footer */}
-      <footer className="detail-reveal mt-16 border-t border-[var(--border-hairline)] pt-10">
-        <p className="font-mono-meta text-[var(--ink-tertiary)]">Next Project</p>
         <button
           type="button"
           onClick={() => onNavigateProject(nextProject.slug)}
-          className="group mt-3 flex w-full cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left"
+          className="group flex cursor-pointer items-center justify-between rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/35 p-6 text-left transition-colors duration-200 hover:border-[var(--border-strong)]"
         >
           <div>
-            <span className="font-display text-3xl text-[var(--ink-primary)] transition-colors duration-200 group-hover:text-[var(--accent)] sm:text-5xl">
+            <span className="font-mono-meta text-[var(--text-secondary)]">Next Project</span>
+            <p className="font-display mt-1 text-2xl text-[var(--text-primary)] group-hover:text-[var(--accent)]">
               {nextProject.title}
-            </span>
-            <p className="mt-1 text-sm text-[var(--ink-secondary)]">{nextProject.subtitle}</p>
+            </p>
           </div>
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--ink-primary)] transition-all duration-200 group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-paper)]">
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <ArrowRight className="h-5 w-5 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]" aria-hidden="true" />
         </button>
       </footer>
     </article>

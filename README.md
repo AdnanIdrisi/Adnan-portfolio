@@ -18,19 +18,19 @@ npm run preview
 
 ## Editing Content
 
-- **Profile, links, resume path, and projects**: Edit `src/data/projects.ts`.
+- **Profile, skills, timeline, achievements, and links**: Edit `src/data/profile.ts`.
+- **Projects (`/projects/:slug`)**: Edit `src/data/projects.ts`.
 - **Design tokens (colors, typography, spacing, motion)**: Edit `src/styles/tokens.css`.
-- **Resume PDF**: Replace `public/Adnan_Idrisi_Resume.pdf` (filename referenced by `PROFILE.resumePath`).
+- **Resume PDF**: Replace `public/Adnan_Idrisi_Resume.pdf`.
 
-## Replacing Placeholder Media & Live Demo URLs
+## Adding Screenshots & Live Demo URLs
 
-1. Add your screenshots or short looping videos (MP4/WebM) to `public/media/` (for example `public/media/repolens.png`).
-2. Update `ProjectDetail.tsx` or `projects.ts` to render your image/video inside the 16:9 media frame.
-3. When `Aether` or `Creator Support Platform` are deployed, add `liveUrl: 'https://...'` and update `status: 'Live'` in `src/data/projects.ts`.
+1. Place verified application screenshots in `public/media/<slug>/`.
+2. Update `SelectedProjects.tsx` and `ProjectDetail.tsx` to render your image inside the preview frame.
+3. When a project is deployed, add `demoUrl: 'https://...'` in `src/data/projects.ts`.
 
 ## Deploying to Vercel & Domain Cutover
 
-1. Push this folder to a new GitHub repository (for example `AdnanIdrisi/adnan-portfolio`).
-2. Import the repository in Vercel and deploy to get a `*.vercel.app` preview URL.
-3. Once approved, add `adnanidrisi.me` in **Vercel → Project Settings → Domains** and update your DNS records to point to Vercel.
-4. To roll back, point DNS back to GitHub Pages (`AdnanIdrisi/Portfolio`).
+1. Push this folder to a new GitHub repository (e.g. `AdnanIdrisi/adnan-portfolio`).
+2. Import the repository in Vercel to preview on `*.vercel.app` while keeping `adnanidrisi.me` on the old repository.
+3. Once approved, add `adnanidrisi.me` in **Vercel → Project Settings → Domains** and update your DNS records.

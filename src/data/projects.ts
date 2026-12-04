@@ -1,234 +1,202 @@
-export interface ProjectDiagramNode {
-  id: string;
-  label: string;
-  sublabel: string;
-}
-
 export interface ProjectItem {
   slug: string;
   index: string;
   title: string;
-  subtitle: string;
+  tagline: string;
   summary: string;
-  role: string;
+  technicalHighlight: string;
   year: string;
-  status: 'GitHub only' | 'Live';
-  stack: string[];
+  role: string;
   repoUrl: string;
-  liveUrl?: string;
-  mediaPlaceholder: {
-    aspectLabel: string;
-    caption: string;
-    suggestedAsset: string;
-  };
-  story: {
-    problem: string;
-    howItWorks: string;
-    decisions: string[];
-    nextSteps: string;
-  };
-  diagram: {
-    title: string;
-    nodes: ProjectDiagramNode[];
-  };
+  demoUrl?: string;
+  stack: string[];
+  screenshotNote: string;
+  overview: string;
+  problem: string;
+  solution: string;
+  features: string[];
+  architectureDetails: string[];
+  engineeringDecisions: string[];
 }
-
-export const PROFILE = {
-  name: 'Mohammad Adnan Idrisi',
-  shortName: 'Adnan Idrisi',
-  role: 'MERN & Full-Stack Developer',
-  locationNote: "B.Tech CSE & AI '26 · AKTU Lucknow · KODR Bootcamp, Bhopal",
-  headline: 'Full-stack systems, AI developer tools, and fast backends.',
-  bio: 'I build full-stack web applications and AI-assisted developer tooling with TypeScript, React, Node.js, and MongoDB. Solved 400+ LeetCode problems, won HackVerse with NotifyHub, and won Last Server Standing by optimizing Go + SQLite e-commerce APIs to 50K+ requests/sec.',
-  photoUrl:
-    'https://ik.imagekit.io/AdnanIdrisi/Portfolio%20Website/tr:w-800,f-auto,q-85/WhatsApp%20Image%202026-09-04%20at%206.11.58%20PM.jpeg',
-  photoAlt: 'Portrait of Mohammad Adnan Idrisi, Full-Stack Developer',
-  resumePath: '/Adnan_Idrisi_Resume.pdf',
-  email: 'mohammadadnanfaiz@gmail.com',
-  links: {
-    github: 'https://github.com/AdnanIdrisi',
-    linkedin: 'https://www.linkedin.com/in/adnanidrisi/',
-    leetcode: 'https://leetcode.com/u/AdnanIdrisi/',
-    x: 'https://x.com/Adnan_Idrisi12',
-  },
-  compactStack: [
-    'TypeScript',
-    'React',
-    'Next.js',
-    'Node.js',
-    'MongoDB',
-    'PostgreSQL',
-    'Redis',
-    'LangGraph',
-    'Docker',
-    'AWS',
-  ],
-} as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
     slug: 'kodr-loveable',
     index: '01',
-    title: 'kodr-loveable',
-    subtitle: 'AI Agent Coding Sandbox',
+    title: 'Kodr Loveable',
+    tagline: 'AI Agent Coding Sandbox',
     summary:
-      'An AI agent coding tool modeled after Lovable, running a planner, coder, and tester loop inside an isolated sandbox.',
-    role: 'Creator & Full-Stack Engineer',
+      'A full-stack AI coding agent platform modeled after Lovable that orchestrates multi-step file planning, editing, and testing inside isolated Kubernetes preview pods.',
+    technicalHighlight: 'LangGraph tool-calling loop + Kubernetes pod router with Zod-validated filesystem tools',
     year: '2026',
-    status: 'GitHub only',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'LangChain', 'LangGraph', 'Kubernetes'],
+    role: 'Full Stack Developer',
     repoUrl: 'https://github.com/AdnanIdrisi/kodr-loveable',
-    mediaPlaceholder: {
-      aspectLabel: '16:9 · Media Slot 01',
-      caption: 'Prompt-to-sandbox workspace showing generated files and live preview.',
-      suggestedAsset: 'Drop a 16:9 screen recording (MP4/GIF) or screenshot of the agent loop and preview pane.',
-    },
-    story: {
-      problem:
-        'Single-shot code generation breaks down on multi-file apps because the model has no feedback loop to verify whether its output builds or passes checks.',
-      howItWorks:
-        'A LangGraph state machine orchestrates a planner, coder, and tester loop. Generated files are written into an isolated Kubernetes pod sandbox via a dedicated router server, tested, and iterated on before previewing.',
-      decisions: [
-        'Separated orchestration (backend) from sandbox routing (router-server + k8s pods) so untrusted generated code never runs in the main API process.',
-        'Used LangGraph stateful edges instead of ad-hoc prompt chaining so failed test runs route cleanly back to the coder node.',
-        'Added Skaffold + Kubernetes manifests to keep local and cluster sandbox workflows reproducible.',
-      ],
-      nextSteps:
-        'Add streaming terminal logs in the UI and snapshot-based pod warm pools to cut cold-start latency.',
-    },
-    diagram: {
-      title: 'Planner → Coder → Tester Sandbox Loop',
-      nodes: [
-        { id: 'prompt', label: 'User Prompt', sublabel: 'React Client' },
-        { id: 'planner', label: 'Planner Node', sublabel: 'LangGraph' },
-        { id: 'coder', label: 'Coder Node', sublabel: 'File Mutations' },
-        { id: 'sandbox', label: 'K8s Pod Sandbox', sublabel: 'Router Server' },
-        { id: 'tester', label: 'Tester Feedback', sublabel: 'Pass / Retry' },
-      ],
-    },
+    stack: [
+      'React 19',
+      'Tailwind CSS v4',
+      'Redux Toolkit',
+      'Express 5',
+      'LangChain',
+      'LangGraph',
+      'Kubernetes',
+      'MongoDB',
+      'Zod',
+    ],
+    screenshotNote: 'Media slot ready for a 16:9 screenshot or recording of the prompt-to-sandbox preview workspace.',
+    overview:
+      'Kodr Loveable separates an AI orchestration backend from isolated Kubernetes preview pods so an LLM agent can inspect, write, and verify multi-file web applications without running untrusted code on the main API server.',
+    problem:
+      'Single-shot code generation fails on real multi-file projects because the model cannot read existing files first, verify builds, or recover from errors.',
+    solution:
+      'A LangGraph state machine drives a planner → coder → tester loop backed by seven filesystem tools (`list_files`, `read_file`, `create_file`, `update_file`, `write_files`, `delete_file`, `delete_files`) that communicate with a pod-side HTTP server through a dedicated router.',
+    features: [
+      'Seven structured LangChain filesystem tools sharing Axios transport with 10s timeouts and cancellation.',
+      'Zod path validation blocking absolute paths, directory traversal, and writes into `.git`, `.next`, or `node_modules`.',
+      'Kubernetes pod isolation (`pods/server`, `pods/sync-container`, `router-server`, and `skaffold.yml`).',
+      'React 19 + Redux Toolkit + React Router 7 workspace interface.',
+    ],
+    architectureDetails: [
+      'Monorepo split across `frontend/`, `backend/`, `router-server/`, `pods/`, and `k8s/` manifests.',
+      'Backend binds filesystem tools to the chat model via LangGraph so tool results feed back into subsequent reasoning steps.',
+      'Bearer-token-authenticated HTTP calls route file mutations from the backend into the target preview pod.',
+    ],
+    engineeringDecisions: [
+      'Instructed the agent to read existing files before editing and batch related writes to reduce round-trips.',
+      'Verified filesystem tool behavior with 18 unit tests covering HTTP methods, bearer-token forwarding, batch writes, and validation errors.',
+    ],
   },
   {
     slug: 'repolens',
     index: '02',
     title: 'RepoLens',
-    subtitle: 'Code Intelligence Platform',
+    tagline: 'AI-Powered Code Intelligence Platform',
     summary:
-      'Embedding-free code intelligence platform combining Tree-sitter AST dependency graphs and Okapi BM25 ranking with verified Gemini citations.',
-    role: 'Architect & Full-Stack Engineer',
+      'Embedding-free code intelligence platform combining Tree-sitter AST dependency graphs and Okapi BM25 ranking with verified Gemini source citations.',
+    technicalHighlight: 'Sub-2-second repository indexing without a vector database via AST + Okapi BM25',
     year: '2026',
-    status: 'GitHub only',
-    stack: ['TypeScript', 'React', 'Node.js', 'Express', 'MongoDB', 'Docker', 'BM25', 'Gemini API'],
-    repoUrl: 'https://github.com/AdnanIdrisi/RepoLens',
-    mediaPlaceholder: {
-      aspectLabel: '16:9 · Media Slot 02',
-      caption: 'AST dependency graph and grounded code explanation with source line citations.',
-      suggestedAsset: 'Drop a 16:9 screenshot of the repository graph view and cited answer panel.',
-    },
-    story: {
-      problem:
-        'Vector-only RAG struggles on codebases because semantic embeddings miss exact symbol names, call chains, and route-to-DAO execution paths.',
-      howItWorks:
-        'RepoLens parses source files with Tree-sitter to build an AST dependency graph of functions, routes, and DAOs, alongside an Okapi BM25 lexical index that indexes repositories in under 2 seconds without a vector database.',
-      decisions: [
-        'Replaced vector embeddings with AST graph traversal + Okapi BM25 for deterministic symbol matching and sub-2-second indexing.',
-        'Built a domain query expander across 8 architectural categories (Auth, DB, APIs, etc.) to map natural-language questions to concrete code symbols.',
-        'Assembled token-budgeted context with line deduplication so Gemini explanations cite verified source lines.',
-        'Containerized the monorepo with Docker Compose (background indexing daemons, MongoDB, and React UI).',
-      ],
-      nextSteps:
-        'Add incremental file-watcher re-indexing and exportable architecture diff reports on pull requests.',
-    },
-    diagram: {
-      title: 'Deterministic Static Analysis + Grounded Retrieval',
-      nodes: [
-        { id: 'ingest', label: 'Repo Ingest', sublabel: '< 2s Indexing' },
-        { id: 'ast', label: 'AST + BM25', sublabel: 'No Vector DB' },
-        { id: 'expand', label: 'Query Expander', sublabel: '8 Domains' },
-        { id: 'context', label: 'Token Budgeter', sublabel: 'Line Dedup' },
-        { id: 'gemini', label: 'Cited Answer', sublabel: 'Gemini API' },
-      ],
-    },
+    role: 'Architect & Full Stack Developer',
+    repoUrl: 'https://github.com/AdnanIdrisi/repolens',
+    stack: [
+      'TypeScript',
+      'React 18',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Docker Compose',
+      'Okapi BM25',
+      'Gemini API',
+      'Vitest',
+    ],
+    screenshotNote: 'Media slot ready for a 16:9 screenshot of the AST dependency graph and grounded citation view.',
+    overview:
+      'RepoLens helps engineers understand unfamiliar codebases, trace request lifecycles, and assess change blast radius using deterministic static analysis paired with grounded AI explanations.',
+    problem:
+      'Vector-only code RAG misses exact symbol names, function-to-DAO call chains, and execution flows—leading to ungrounded guesses.',
+    solution:
+      'Built on the principle "Deterministic Static Analysis First, AI Reasoning Second": Tree-sitter AST parsing extracts structural relationships while Okapi BM25 indexes repositories in under 2 seconds with zero vector database overhead.',
+    features: [
+      'Embedding-free retrieval engine combining Tree-sitter AST parsing and Okapi BM25 lexical ranking (<2s indexing).',
+      'AST dependency graph mapping functions, routes, and DAOs for multi-hop execution flow tracing.',
+      'Domain query expander across 8 architectural categories (Auth, DB, APIs, etc.) mapping natural language to code symbols.',
+      'Token-budgeted context assembler with line deduplication for Gemini explanations with verified source line citations.',
+    ],
+    architectureDetails: [
+      'TypeScript monorepo (`apps/api`, `apps/web`, `packages/code-analyzer`, `packages/graph-engine`, `packages/retrieval`, `packages/shared`, `workers/indexing-worker`).',
+      'Containerized with Docker Compose coordinating background indexing daemons, MongoDB, and the React web client.',
+      'Backed by documented architecture, API, and security specs in `docs/`.',
+    ],
+    engineeringDecisions: [
+      'Chose AST graph traversal + Okapi BM25 over vector embeddings to eliminate embedding latency and preserve exact symbol fidelity.',
+      'Added line-level deduplication inside the token budgeter so every AI claim maps to verified file paths and line ranges.',
+    ],
   },
   {
-    slug: 'aether',
+    slug: 'aether-whiteboard-agent',
     index: '03',
-    title: 'Aether',
-    subtitle: 'Visual Architect & AI Excalidraw Agent',
+    title: 'Aether Whiteboard Agent',
+    tagline: 'Visual Architect & AI Excalidraw Agent',
     summary:
-      'Dual-streams written Markdown explanations and live node-by-node Excalidraw architecture diagrams over Server-Sent Events with voice input.',
-    role: 'Creator & Full-Stack Engineer',
+      'An AI visual architecture assistant that dual-streams written Markdown explanations and live node-by-node Excalidraw diagrams over Server-Sent Events.',
+    technicalHighlight: 'Dual-stream SSE (Markdown + Excalidraw nodes) with Web Speech dictation & async TTS',
     year: '2026',
-    status: 'GitHub only',
-    stack: ['React', 'Node.js', 'Express', 'Gemini API', 'Server-Sent Events', 'Web Speech API'],
-    repoUrl: 'https://github.com/AdnanIdrisi/Aether-whiteboard-agent',
-    mediaPlaceholder: {
-      aspectLabel: '16:9 · Media Slot 03',
-      caption: 'Split-screen Markdown explanation alongside live-drawn Excalidraw nodes.',
-      suggestedAsset: 'Drop a 16:9 video or screenshot showing a diagram streaming node-by-node.',
-    },
-    story: {
-      problem:
-        'Text-only AI explanations force engineers to mentally reconstruct system topology, while static diagram generators feel disconnected from the explanation.',
-      howItWorks:
-        'A single SSE connection dual-streams Markdown tokens and structured Excalidraw elements so each architectural node appears on the canvas as it is explained. Users can dictate via Web Speech API and toggle Split (40/60), Canvas (30/70), or Text (60/40) layouts.',
-      decisions: [
-        'Used Server-Sent Events (SSE) over WebSockets for lightweight unidirectional dual-streaming of text and canvas ops.',
-        'Added speech-to-text deduplication and an async background Text-to-Speech engine narrating ~100-word summaries.',
-        'Built auto-recalibrating viewports across 40/60, 30/70, and 60/40 layout modes so the Excalidraw canvas never clips.',
-      ],
-      nextSteps:
-        'Deploy a hosted demo with rate-limited guest sessions and collaborative multi-user room state.',
-    },
-    diagram: {
-      title: 'Dual-Stream SSE & Voice Pipeline',
-      nodes: [
-        { id: 'input', label: 'Voice / Text', sublabel: 'Web Speech API' },
-        { id: 'api', label: 'Express SSE', sublabel: 'Gemini Stream' },
-        { id: 'text', label: 'Markdown Pane', sublabel: 'Token Stream' },
-        { id: 'canvas', label: 'Excalidraw', sublabel: 'Node-by-Node' },
-        { id: 'tts', label: 'Async TTS', sublabel: '~100w Summary' },
-      ],
-    },
+    role: 'Full Stack Developer',
+    repoUrl: 'https://github.com/AdnanIdrisi/aether-whiteboard-agent',
+    stack: [
+      'React 18',
+      'Excalidraw',
+      'Node.js',
+      'Express 5',
+      'Gemini API',
+      'Server-Sent Events',
+      'Web Speech API',
+      'Kokoro TTS',
+    ],
+    screenshotNote: 'Media slot ready for a 16:9 screenshot or video of the split Markdown + live Excalidraw canvas.',
+    overview:
+      'Aether pairs technical prose with live architectural sketching. When a user types or speaks a question, the assistant streams its Markdown explanation while drawing Excalidraw shapes node by node.',
+    problem:
+      'Text-only explanations force developers to mentally reconstruct system topology, while static diagram generators feel disconnected from the narrative.',
+    solution:
+      'A single Server-Sent Events stream delivers both Markdown tokens and structured Excalidraw elements simultaneously, backed by voice dictation and responsive viewport modes.',
+    features: [
+      'Dual-stream SSE architecture rendering Markdown explanations and Excalidraw nodes in real time.',
+      'Web Speech API voice dictation with deduplication and async background Text-to-Speech (~100-word summaries via `kokoro-js`).',
+      'Multi-mode workspace toggles (Split 40/60, Canvas 30/70, Text 60/40) with auto-recalibrating viewports.',
+      'Interactive `@excalidraw/excalidraw` canvas supporting pan, zoom, drag, edit, and PNG/SVG export.',
+    ],
+    architectureDetails: [
+      'Cleanly separated `frontend/` (Vite + React 18) and `backend/` (Express 5 + `@google/genai`) directories.',
+      'Auto-centered text alignment inside rectangles, diamonds, ellipses, and cylinders.',
+      'Supports `.env` or runtime UI configuration for `GEMINI_API_KEY`.',
+    ],
+    engineeringDecisions: [
+      'Selected Server-Sent Events over WebSockets for lightweight unidirectional streaming of text and canvas ops.',
+      'Built viewport auto-recalibration when switching between 40/60, 30/70, and 60/40 layouts so diagrams stay centered.',
+    ],
   },
   {
     slug: 'creator-support-platform',
     index: '04',
     title: 'Creator Support Platform',
-    subtitle: 'Creator Tipping & Membership App',
+    tagline: 'Creator Tipping & Supporter Platform',
     summary:
-      'A buy-me-a-coffee style platform enabling supporters to back creators with Razorpay checkout, JWT auth, and Redis-backed caching.',
-    role: 'Full-Stack Engineer',
+      'A buy-me-a-coffee style full-stack platform enabling supporters to back creators through Razorpay checkout, JWT authentication, and Redis caching.',
+    technicalHighlight: 'Razorpay order verification, ioredis caching, and Recharts creator analytics',
     year: '2026',
-    status: 'GitHub only',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Razorpay', 'JWT'],
-    repoUrl: 'https://github.com/AdnanIdrisi/Creator-Support-Platform',
-    mediaPlaceholder: {
-      aspectLabel: '16:9 · Media Slot 04',
-      caption: 'Creator profile page and supporter payment flow.',
-      suggestedAsset: 'Drop a 16:9 screenshot of the creator storefront or supporter checkout view.',
-    },
-    story: {
-      problem:
-        'Independent creators need a lightweight page to accept one-off support and messages without heavy marketplace fees or complex onboarding.',
-      howItWorks:
-        'Built with a React frontend and an Express/MongoDB backend. Supporters browse creator pages, send tips via Razorpay orders, and see verified support messages; Redis (ioredis) handles fast caching and session/rate-limit state.',
-      decisions: [
-        'Integrated Razorpay server-side order creation and signature verification to prevent client-side tampering.',
-        'Added Redis (`ioredis`) alongside MongoDB to keep creator profile reads fast and isolate ephemeral state.',
-        'Structured auth with HTTP-only JWT cookies and `express-validator` input sanitization.',
-      ],
-      nextSteps:
-        'Deploy the live build, wire Razorpay webhook idempotency keys, and add recurring supporter tiers.',
-    },
-    diagram: {
-      title: 'Creator Support & Verified Checkout Flow',
-      nodes: [
-        { id: 'client', label: 'Creator Page', sublabel: 'React UI' },
-        { id: 'api', label: 'Express API', sublabel: 'JWT + Validator' },
-        { id: 'cache', label: 'Redis Cache', sublabel: 'ioredis' },
-        { id: 'pay', label: 'Razorpay', sublabel: 'Order + Verify' },
-        { id: 'db', label: 'MongoDB', sublabel: 'Supporter Ledger' },
-      ],
-    },
+    role: 'Full Stack Developer',
+    repoUrl: 'https://github.com/AdnanIdrisi/creator-support-platform',
+    stack: [
+      'React 19',
+      'Redux Toolkit',
+      'React Router 7',
+      'Recharts',
+      'Express 5',
+      'MongoDB',
+      'Redis (ioredis)',
+      'Razorpay',
+      'JWT',
+    ],
+    screenshotNote: 'Media slot ready for a 16:9 screenshot of the creator profile page and supporter checkout flow.',
+    overview:
+      'Creator Support Platform gives independent creators a dedicated page to receive direct financial support and messages from their audience, paired with a creator dashboard.',
+    problem:
+      'Independent creators need a straightforward way to accept one-off support and track contributions without bloated marketplace overhead.',
+    solution:
+      'A React 19 + Redux Toolkit frontend paired with an Express 5 / Mongoose backend, Razorpay payment integration, and `ioredis` caching.',
+    features: [
+      'Creator public support pages and supporter checkout powered by Razorpay.',
+      'Creator analytics visualizations built with Recharts.',
+      'HTTP-only cookie JWT authentication and `express-validator` request validation.',
+      'Redis (`ioredis`) layer alongside MongoDB (`mongoose`) for fast reads.',
+    ],
+    architectureDetails: [
+      'Separated `frontend/` (React 19, Vite, Redux Toolkit, Axios) and `backend/` (Express 5, Mongoose 9, `ioredis`, Razorpay SDK).',
+      'Accompanied by a Software Requirements Specification (`buy-me-a-coffee-srs.html`) in the repository.',
+    ],
+    engineeringDecisions: [
+      'Handled Razorpay order creation and verification server-side to protect payment integrity.',
+      'Paired MongoDB persistence with `ioredis` to keep creator profile lookups responsive.',
+    ],
   },
 ];

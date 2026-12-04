@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FooterContact } from './components/FooterContact';
+import { About } from './components/About';
+import { Contact } from './components/Contact';
+import { Experience } from './components/Experience';
+import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { ProjectDetail } from './components/ProjectDetail';
-import { SelectedWork } from './components/SelectedWork';
+import { SelectedProjects } from './components/SelectedProjects';
+import { Skills } from './components/Skills';
 import { PROJECTS } from './data/projects';
 import { useLenisGsap } from './hooks/useLenisGsap';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
 function getSlugFromLocation(): string | null {
-  const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
+  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
   if (!match) return null;
   const slug = decodeURIComponent(match[1]);
   return PROJECTS.some((p) => p.slug === slug) ? slug : null;
@@ -22,6 +26,23 @@ export function App() {
 
   useLenisGsap(!reducedMotion);
 
+  const activeProject = activeSlug ? PROJECTS.find((p) => p.slug === activeSlug) ?? null : null;
+
+  // Dynamic per-route SEO title & description
+  useEffect(() => {
+    const descEl = document.querySelector('meta[name="description"]');
+    if (activeProject) {
+      document.title = `${activeProject.title} — Adnan Idrisi`;
+      descEl?.setAttribute('content', activeProject.summary);
+    } else {
+      document.title = 'Adnan Idrisi — Full Stack Developer & Software Engineer';
+      descEl?.setAttribute(
+        'content',
+        'Personal portfolio of Mohammad Adnan Idrisi — Full Stack Developer building AI coding agents, AST-powered code intelligence, and scalable backend systems.',
+      );
+    }
+  }, [activeProject]);
+
   useEffect(() => {
     const onPopState = () => {
       setActiveSlug(getSlugFromLocation());
@@ -32,53 +53,62 @@ export function App() {
 
   const openProject = useCallback((slug: string, triggerEl?: HTMLElement | null) => {
     if (triggerEl) lastTriggerRef.current = triggerEl;
-    window.history.pushState({ slug }, '', `/work/${slug}`);
+    window.history.pushState({ slug }, '', `/projects/${slug}`);
     setActiveSlug(slug);
   }, []);
 
   const navigateProject = useCallback((slug: string) => {
-    window.history.pushState({ slug }, '', `/work/${slug}`);
+    window.history.pushState({ slug }, '', `/projects/${slug}`);
     setActiveSlug(slug);
   }, []);
 
-  const closeProject = useCallback(() => {
-    window.history.pushState({}, '', '/');
+  const navigateHome = useCallback((sectionId?: string) => {
+    const targetUrl = sectionId ? `/#${sectionId}` : '/';
+    window.history.pushState({}, '', targetUrl);
     setActiveSlug(null);
+
     requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus({ preventScroll: true });
+      if (sectionId) {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        lastTriggerRef.current?.focus({ preventScroll: true });
+      }
     });
   }, []);
 
-  const activeProject = activeSlug ? PROJECTS.find((p) => p.slug === activeSlug) ?? null : null;
-
   return (
-    <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[var(--ink-primary)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg-paper)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[var(--text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg-primary)]"
       >
         Skip to content
       </a>
 
-      <Nav onNavigateHome={closeProject} isDetailView={Boolean(activeProject)} />
+      <Nav isDetailView={Boolean(activeProject)} onNavigateHome={navigateHome} />
 
       <main id="main-content">
         {activeProject ? (
           <ProjectDetail
             project={activeProject}
-            onClose={closeProject}
+            onReturnToProjects={() => navigateHome('projects')}
             onNavigateProject={navigateProject}
             reducedMotion={reducedMotion}
           />
         ) : (
           <>
             <Hero reducedMotion={reducedMotion} />
-            <SelectedWork onSelectProject={openProject} reducedMotion={reducedMotion} />
+            <About reducedMotion={reducedMotion} />
+            <SelectedProjects onSelectProject={openProject} reducedMotion={reducedMotion} />
+            <Skills />
+            <Experience reducedMotion={reducedMotion} />
+            <Contact />
           </>
         )}
       </main>
 
-      <FooterContact />
+      <Footer />
     </div>
   );
 }

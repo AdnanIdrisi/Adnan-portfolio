@@ -1,49 +1,85 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ArrowDownRight, Download, Mail } from 'lucide-react';
-import { PROFILE } from '../data/projects';
+import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
+import { PROFILE } from '../data/profile';
 
-const HeroField = lazy(() => import('./HeroField'));
+const HeroSculpture = lazy(() => import('./HeroSculpture'));
 
 interface HeroProps {
   reducedMotion: boolean;
 }
 
+function StaticGeometricFallback() {
+  return (
+    <svg
+      viewBox="0 0 420 420"
+      role="img"
+      aria-label="Abstract architectural geometric composition"
+      className="h-full w-full max-w-[360px]"
+    >
+      <circle cx="210" cy="210" r="158" fill="none" stroke="#24251F" strokeOpacity="0.18" strokeWidth="1" />
+      <ellipse
+        cx="210"
+        cy="210"
+        rx="168"
+        ry="76"
+        transform="rotate(-24 210 210)"
+        fill="none"
+        stroke="#A65F45"
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="210"
+        cy="210"
+        rx="145"
+        ry="62"
+        transform="rotate(34 210 210)"
+        fill="none"
+        stroke="#24251F"
+        strokeOpacity="0.5"
+        strokeWidth="1.2"
+      />
+      <polygon
+        points="210,122 286,166 286,254 210,298 134,254 134,166"
+        fill="#EAE5DA"
+        stroke="#24251F"
+        strokeOpacity="0.35"
+        strokeWidth="1.2"
+      />
+      <line x1="210" y1="122" x2="210" y2="298" stroke="#24251F" strokeOpacity="0.2" />
+      <line x1="134" y1="166" x2="286" y2="254" stroke="#24251F" strokeOpacity="0.2" />
+      <line x1="286" y1="166" x2="134" y2="254" stroke="#24251F" strokeOpacity="0.2" />
+      <circle cx="362" cy="144" r="6" fill="#A65F45" />
+      <circle cx="98" cy="128" r="5" fill="#24251F" />
+    </svg>
+  );
+}
+
 export function Hero({ reducedMotion }: HeroProps) {
   const rootRef = useRef<HTMLElement>(null);
-  const [enable3D, setEnable3D] = useState(false);
+  const [use3D, setUse3D] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
-      setEnable3D(false);
+      setUse3D(false);
       return;
     }
     const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-    setEnable3D(isDesktop);
+    setUse3D(isDesktop);
   }, [reducedMotion]);
 
   useGSAP(
     () => {
       if (reducedMotion) return;
-
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.hero-stagger', {
-        y: 22,
+      gsap.from('.hero-reveal', {
+        y: 20,
         opacity: 0,
         duration: 0.72,
-        stagger: 0.08,
+        stagger: 0.075,
+        ease: 'power3.out',
         clearProps: 'transform',
-      }).from(
-        '.hero-portrait-frame',
-        {
-          y: 20,
-          opacity: 0,
-          duration: 0.85,
-          clearProps: 'transform',
-        },
-        '-=0.48',
-      );
+      });
     },
     { scope: rootRef, dependencies: [reducedMotion] },
   );
@@ -52,104 +88,85 @@ export function Hero({ reducedMotion }: HeroProps) {
     <section
       ref={rootRef}
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-[var(--border-hairline)] py-16 sm:py-24 lg:py-28"
+      className="border-b border-[var(--border-subtle)] py-14 sm:py-20 lg:py-24"
     >
-      {/* Subtle hairline architectural grid fallback (always present, behind 3D) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, var(--border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage: 'radial-gradient(ellipse 80% 70% at 65% 40%, black 20%, transparent 80%)',
-        }}
-      />
-
-      {enable3D && (
-        <Suspense fallback={null}>
-          <HeroField />
-        </Suspense>
-      )}
-
-      <div className="container-editorial relative z-10 grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-12">
-        {/* Left editorial column */}
-        <div className="lg:col-span-7 xl:col-span-8">
-          <p className="hero-stagger font-mono-meta mb-6 flex items-center gap-2.5 text-[var(--ink-secondary)]">
+      <div className="container-editorial grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Left: Identity, positioning, CTAs */}
+        <div className="lg:col-span-7">
+          <p className="hero-reveal font-mono-meta mb-5 flex items-center gap-2.5 text-[var(--text-secondary)]">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-            <span>{PROFILE.role} · {PROFILE.locationNote}</span>
+            <span>{PROFILE.name}</span>
+            <span aria-hidden="true">·</span>
+            <span>{PROFILE.positioning}</span>
           </p>
 
           <h1
             id="hero-heading"
-            className="hero-stagger font-display text-[length:var(--text-display)] leading-[0.98] tracking-[-0.025em] text-[var(--ink-primary)]"
+            className="hero-reveal font-display text-[length:var(--text-display)] leading-[0.98] tracking-[-0.025em] text-[var(--text-primary)]"
           >
             {PROFILE.headline}
           </h1>
 
-          <p className="hero-stagger mt-7 max-w-2xl text-[length:var(--text-body)] leading-relaxed text-[var(--ink-secondary)]">
-            {PROFILE.bio}
+          <p className="hero-reveal mt-6 max-w-xl text-[length:var(--text-body)] leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.heroIntro}
           </p>
 
-          <div className="hero-stagger mt-9 flex flex-wrap items-center gap-4">
+          <div className="hero-reveal mt-9 flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--ink-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-paper)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-primary)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Email me</span>
+              <span>Explore Projects</span>
+              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
               href={PROFILE.resumePath}
               download="Adnan_Idrisi_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-paper)] px-5 py-3 text-sm font-medium text-[var(--ink-primary)] no-underline transition-colors duration-200 hover:border-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-primary)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors duration-200 hover:border-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
-
-            <a
-              href="#work"
-              className="link-underline ml-1 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-            >
-              <span>Selected work</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              <span>Download Resume</span>
             </a>
           </div>
 
-          {/* Compact stack strip inside hero */}
-          <div className="hero-stagger mt-12 border-t border-[var(--border-hairline)] pt-5">
-            <p className="font-mono-meta mb-2.5 text-[var(--ink-tertiary)]">Core Stack</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-[var(--ink-secondary)]">
-              {PROFILE.compactStack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+          <div className="hero-reveal mt-8 flex items-center gap-6 border-t border-[var(--border-subtle)] pt-5">
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline font-mono-meta text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline font-mono-meta text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        {/* Right portrait column */}
-        <div className="lg:col-span-5 xl:col-span-4">
-          <figure className="hero-portrait-frame relative mx-auto max-w-[360px] lg:ml-auto lg:mr-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-              <img
-                src={PROFILE.photoUrl}
-                alt={PROFILE.photoAlt}
-                width={360}
-                height={450}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover object-top contrast-[1.03] grayscale-[10%]"
-              />
-              <div className="paper-grain pointer-events-none absolute inset-0" aria-hidden="true" />
-            </div>
-            <figcaption className="font-mono-meta mt-3 flex items-center justify-between text-[var(--ink-tertiary)]">
-              <span>{PROFILE.name}</span>
-              <span>400+ LeetCode</span>
-            </figcaption>
-          </figure>
+        {/* Right: Abstract 3D composition (no portrait) */}
+        <div className="hero-reveal lg:col-span-5">
+          <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
+            {use3D ? (
+              <Suspense fallback={<StaticGeometricFallback />}>
+                <HeroSculpture onFallback={() => setUse3D(false)} />
+              </Suspense>
+            ) : (
+              <StaticGeometricFallback />
+            )}
+
+            <span className="font-mono-meta pointer-events-none absolute bottom-3.5 left-4 text-[11px] text-[var(--text-secondary)]">
+              Systems · Architecture
+            </span>
+          </div>
         </div>
       </div>
     </section>
