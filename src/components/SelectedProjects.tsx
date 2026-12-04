@@ -2,9 +2,8 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, Image as ImageIcon } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/projects';
-import { ProjectMicroPreview } from './ProjectMicroPreview';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,25 +12,28 @@ interface SelectedProjectsProps {
   reducedMotion: boolean;
 }
 
-function ProjectPreviewFrame({
-  project,
-  reducedMotion,
-}: {
-  project: ProjectItem;
-  reducedMotion: boolean;
-}) {
+function ProjectPreviewFrame({ project }: { project: ProjectItem }) {
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between gap-4 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 transition-all duration-300 group-hover:border-[var(--text-primary)]/40 group-hover:bg-[var(--bg-elevated)] sm:p-6">
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 transition-all duration-300 group-hover:border-[var(--text-primary)]/40 group-hover:bg-[var(--bg-elevated)]">
       <div className="flex items-center justify-between gap-4">
         <span className="font-mono-meta text-[var(--accent)]">{project.index} / 04</span>
         <span className="font-mono-meta text-[var(--text-secondary)]">{project.year}</span>
       </div>
 
-      <div className="min-h-0 flex-1">
-        <ProjectMicroPreview project={project} reducedMotion={reducedMotion} />
+      <div className="my-auto flex flex-col items-center justify-center py-6 text-center">
+        <ImageIcon
+          className="mb-3 h-6 w-6 text-[var(--text-secondary)]/80 transition-transform duration-300 group-hover:scale-105"
+          aria-hidden="true"
+        />
+        <p className="font-display text-3xl tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
+          {project.title}
+        </p>
+        <p className="font-mono-meta mt-2 text-[11px] text-[var(--text-secondary)]">
+          Screenshot / Video Placeholder · 16:10
+        </p>
       </div>
 
-      <div className="flex items-center justify-between pt-0.5">
+      <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5">
         <span className="font-mono-meta text-[11px] text-[var(--text-secondary)]">
           {project.tagline}
         </span>
@@ -214,7 +216,7 @@ export function SelectedProjects({ onSelectProject, reducedMotion }: SelectedPro
                     previewRight ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <ProjectPreviewFrame project={project} reducedMotion={reducedMotion} />
+                  <ProjectPreviewFrame project={project} />
                 </a>
 
                 <div

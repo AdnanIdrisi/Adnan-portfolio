@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Image as ImageIcon } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/projects';
-import { ProjectMicroPreview } from './ProjectMicroPreview';
 
 interface ProjectDetailProps {
   project: ProjectItem;
@@ -168,17 +167,12 @@ export function ProjectDetail({
 
       {/* 2. Large project preview */}
       <figure className="detail-reveal mb-16">
-        <div className="flex aspect-video w-full flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-10">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-meta text-[var(--accent)]">
-              System Preview · {project.title}
-            </span>
-            <span className="font-mono-meta text-[var(--text-secondary)]">{project.year}</span>
-          </div>
-          <div className="mx-auto w-full max-w-3xl flex-1 min-h-0">
-            <ProjectMicroPreview project={project} reducedMotion={reducedMotion} />
-          </div>
-          <p className="text-center font-mono-meta text-[11px] text-[var(--text-secondary)]">
+        <div className="flex aspect-video w-full flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-8 text-center">
+          <ImageIcon className="mb-3 h-7 w-7 text-[var(--text-secondary)]" aria-hidden="true" />
+          <p className="font-mono-meta text-[var(--accent)]">
+            Screenshot / Video Placeholder · {project.title}
+          </p>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.screenshotNote}
           </p>
         </div>
