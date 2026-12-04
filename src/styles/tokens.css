@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  /* Refined Warm Editorial Palette */
-  --bg-primary: #F7F5F0;
-  --bg-secondary: #EFECE4;
-  --bg-elevated: #FCFBF8;
-  --text-primary: #181816;
-  --text-secondary: #5E5C54;
-  --accent: #9E472A;
-  --accent-hover: #823820;
-  --border-subtle: #E2DDD3;
-  --border-strong: #C8C0B2;
+  /* Bone, Pine-Charcoal & Terracotta Studio Palette */
+  --bg-primary: #FBF9F5;
+  --bg-secondary: #EFEAE0;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #1A241E;
+  --text-secondary: #5A635D;
+  --accent: #C24D2C;
+  --accent-hover: #A33D20;
+  --border-subtle: #E0D9CC;
+  --border-strong: #C4BBA9;
 
   /* Typography */
   --font-display: 'Newsreader', 'Instrument Serif', Georgia, serif;

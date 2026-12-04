@@ -14,7 +14,7 @@ interface SelectedProjectsProps {
 
 function ProjectPreviewFrame({ project }: { project: ProjectItem }) {
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 transition-all duration-300 group-hover:border-[var(--border-strong)] group-hover:bg-[var(--bg-secondary)]/85">
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 transition-all duration-300 group-hover:border-[var(--text-primary)]/40 group-hover:bg-[var(--bg-elevated)]">
       <div className="flex items-center justify-between gap-4">
         <span className="font-mono-meta text-[var(--accent)]">{project.index} / 04</span>
         <span className="font-mono-meta text-[var(--text-secondary)]">{project.year}</span>

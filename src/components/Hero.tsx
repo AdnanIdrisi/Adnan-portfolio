@@ -18,7 +18,7 @@ function StaticGeometricFallback() {
       aria-label="Abstract architectural geometric composition"
       className="h-full w-full max-w-[360px]"
     >
-      <circle cx="210" cy="210" r="158" fill="none" stroke="#24251F" strokeOpacity="0.18" strokeWidth="1" />
+      <circle cx="210" cy="210" r="158" fill="none" stroke="#1A241E" strokeOpacity="0.18" strokeWidth="1" />
       <ellipse
         cx="210"
         cy="210"
@@ -26,7 +26,7 @@ function StaticGeometricFallback() {
         ry="76"
         transform="rotate(-24 210 210)"
         fill="none"
-        stroke="#A65F45"
+        stroke="#C24D2C"
         strokeWidth="1.5"
       />
       <ellipse
@@ -36,22 +36,22 @@ function StaticGeometricFallback() {
         ry="62"
         transform="rotate(34 210 210)"
         fill="none"
-        stroke="#24251F"
+        stroke="#1A241E"
         strokeOpacity="0.5"
         strokeWidth="1.2"
       />
       <polygon
         points="210,122 286,166 286,254 210,298 134,254 134,166"
-        fill="#EAE5DA"
-        stroke="#24251F"
+        fill="#EFEAE0"
+        stroke="#1A241E"
         strokeOpacity="0.35"
         strokeWidth="1.2"
       />
-      <line x1="210" y1="122" x2="210" y2="298" stroke="#24251F" strokeOpacity="0.2" />
-      <line x1="134" y1="166" x2="286" y2="254" stroke="#24251F" strokeOpacity="0.2" />
-      <line x1="286" y1="166" x2="134" y2="254" stroke="#24251F" strokeOpacity="0.2" />
-      <circle cx="362" cy="144" r="6" fill="#A65F45" />
-      <circle cx="98" cy="128" r="5" fill="#24251F" />
+      <line x1="210" y1="122" x2="210" y2="298" stroke="#1A241E" strokeOpacity="0.2" />
+      <line x1="134" y1="166" x2="286" y2="254" stroke="#1A241E" strokeOpacity="0.2" />
+      <line x1="286" y1="166" x2="134" y2="254" stroke="#1A241E" strokeOpacity="0.2" />
+      <circle cx="362" cy="144" r="6" fill="#C24D2C" />
+      <circle cx="98" cy="128" r="5" fill="#1A241E" />
     </svg>
   );
 }

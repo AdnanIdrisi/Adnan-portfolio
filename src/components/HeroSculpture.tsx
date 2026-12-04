@@ -44,10 +44,10 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     camera.position.set(0, 0.35, 6.2);
 
     // Warm studio lighting
-    const ambient = new THREE.AmbientLight('#F7F5F0', 1.5);
-    const keyLight = new THREE.DirectionalLight('#FFFDF9', 1.9);
+    const ambient = new THREE.AmbientLight('#FBF9F5', 1.5);
+    const keyLight = new THREE.DirectionalLight('#FFFFFF', 1.85);
     keyLight.position.set(4, 5, 5);
-    const rimLight = new THREE.DirectionalLight('#9E472A', 0.9);
+    const rimLight = new THREE.DirectionalLight('#C24D2C', 0.95);
     rimLight.position.set(-4, -2, 3);
     scene.add(ambient, keyLight, rimLight);
 
@@ -57,8 +57,8 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     // Central faceted core
     const coreGeo = new THREE.IcosahedronGeometry(1.05, 0);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: '#EFECE4',
-      roughness: 0.7,
+      color: '#EFEAE0',
+      roughness: 0.68,
       metalness: 0.08,
       flatShading: true,
     });
@@ -69,9 +69,9 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     const cageGeo = new THREE.IcosahedronGeometry(1.38, 1);
     const cageEdges = new THREE.EdgesGeometry(cageGeo);
     const cageMat = new THREE.LineBasicMaterial({
-      color: '#181816',
+      color: '#1A241E',
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.28,
     });
     const cage = new THREE.LineSegments(cageEdges, cageMat);
     assembly.add(cage);
@@ -79,9 +79,9 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     // Interconnected orbital system rings
     const ring1Geo = new THREE.TorusGeometry(1.85, 0.018, 16, 120);
     const ring1Mat = new THREE.MeshStandardMaterial({
-      color: '#181816',
-      roughness: 0.5,
-      metalness: 0.2,
+      color: '#1A241E',
+      roughness: 0.45,
+      metalness: 0.22,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1.rotation.set(Math.PI / 3.2, Math.PI / 6, 0);
@@ -89,9 +89,9 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
 
     const ring2Geo = new THREE.TorusGeometry(1.58, 0.022, 16, 100);
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: '#9E472A',
-      roughness: 0.45,
-      metalness: 0.15,
+      color: '#C24D2C',
+      roughness: 0.42,
+      metalness: 0.16,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.set(-Math.PI / 4, Math.PI / 3, 0);
@@ -100,7 +100,7 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     // Orbiting satellite nodes
     const nodeGeo = new THREE.SphereGeometry(0.065, 16, 16);
     const nodeMat = new THREE.MeshStandardMaterial({
-      color: '#9E472A',
+      color: '#C24D2C',
       roughness: 0.4,
     });
     const nodeA = new THREE.Mesh(nodeGeo, nodeMat);
