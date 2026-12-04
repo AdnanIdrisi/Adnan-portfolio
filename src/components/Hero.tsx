@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { Magnetic } from './Magnetic';
 
 const HeroSculpture = lazy(() => import('./HeroSculpture'));
 
@@ -112,22 +113,26 @@ export function Hero({ reducedMotion }: HeroProps) {
           </p>
 
           <div className="hero-reveal mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-primary)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
-            >
-              <span>Explore Projects</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <Magnetic disabled={reducedMotion}>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-primary)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
+              >
+                <span>Explore Projects</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Magnetic>
 
-            <a
-              href={PROFILE.resumePath}
-              download="Adnan_Idrisi_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-primary)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors duration-200 hover:border-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
+            <Magnetic disabled={reducedMotion}>
+              <a
+                href={PROFILE.resumePath}
+                download="Adnan_Idrisi_Resume.pdf"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-primary)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] no-underline transition-colors duration-200 hover:border-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            </Magnetic>
           </div>
 
           <div className="hero-reveal mt-8 flex items-center gap-6 border-t border-[var(--border-subtle)] pt-5">
@@ -164,7 +169,7 @@ export function Hero({ reducedMotion }: HeroProps) {
             )}
 
             <span className="font-mono-meta pointer-events-none absolute bottom-3.5 left-4 text-[11px] text-[var(--text-secondary)]">
-              Systems · Architecture
+              {use3D ? 'Systems · Drag to inspect' : 'Systems · Architecture'}
             </span>
           </div>
         </div>

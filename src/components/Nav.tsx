@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
@@ -16,6 +16,21 @@ const NAV_LINKS = [
 
 export function Nav({ isDetailView, onNavigateHome }: NavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [isDetailView]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     setMobileOpen(false);
@@ -111,6 +126,13 @@ export function Nav({ isDetailView, onNavigateHome }: NavProps) {
           </ul>
         </div>
       )}
+
+      {/* Scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full origin-left bg-[var(--accent)] transition-transform duration-75"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
     </header>
   );
 }

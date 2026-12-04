@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
@@ -26,8 +28,21 @@ export function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() => getSlugFromLocation());
   const [showAmbientBg, setShowAmbientBg] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
 
   useLenisGsap(!reducedMotion);
+
+  useGSAP(
+    () => {
+      if (reducedMotion || !mainRef.current) return;
+      gsap.fromTo(
+        mainRef.current,
+        { opacity: 0.2, y: 10 },
+        { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out', clearProps: 'transform' },
+      );
+    },
+    { dependencies: [activeSlug, reducedMotion] },
+  );
 
   useEffect(() => {
     if (reducedMotion) {
@@ -106,7 +121,7 @@ export function App() {
       <div className="relative z-10">
         <Nav isDetailView={Boolean(activeProject)} onNavigateHome={navigateHome} />
 
-        <main id="main-content">
+        <main id="main-content" ref={mainRef}>
           {activeProject ? (
             <ProjectDetail
               project={activeProject}

@@ -115,16 +115,52 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
+    let dragRotX = 0;
+    let dragRotY = 0;
+    let dragVelX = 0;
+    let dragVelY = 0;
+    let isDragging = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
+    let scrollFactor = 0;
     let isVisible = true;
     let rafId = 0;
     const start = performance.now();
 
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      container.setPointerCapture?.(e.pointerId);
+    };
+
     const onPointerMove = (e: PointerEvent) => {
+      if (isDragging) {
+        const dx = e.clientX - lastClientX;
+        const dy = e.clientY - lastClientY;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        dragVelY = dx * 0.008;
+        dragVelX = dy * 0.008;
+        dragRotY += dragVelY;
+        dragRotX += dragVelX;
+        return;
+      }
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
       targetX = nx * 0.28;
       targetY = ny * 0.22;
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!isDragging) return;
+      isDragging = false;
+      container.releasePointerCapture?.(e.pointerId);
+    };
+
+    const onScroll = () => {
+      scrollFactor = Math.min(window.scrollY / 500, 1);
     };
 
     const onResize = () => {
@@ -144,7 +180,10 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     );
     observer.observe(container);
 
+    container.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
 
     const animate = (now: number) => {
@@ -155,8 +194,16 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
       currentX += (targetX - currentX) * 0.05;
       currentY += (targetY - currentY) * 0.05;
 
-      assembly.rotation.y = t * 0.65 + currentX;
-      assembly.rotation.x = Math.sin(t * 0.5) * 0.12 + currentY;
+      if (!isDragging) {
+        dragRotX += dragVelX;
+        dragRotY += dragVelY;
+        dragVelX *= 0.94;
+        dragVelY *= 0.94;
+      }
+
+      assembly.rotation.y = t * 0.55 + currentX + dragRotY;
+      assembly.rotation.x = Math.sin(t * 0.5) * 0.12 + currentY + dragRotX;
+      assembly.position.y = scrollFactor * 0.35;
 
       core.rotation.y = -t * 0.4;
       cage.rotation.z = t * 0.25;
@@ -171,7 +218,10 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();
+      container.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       coreGeo.dispose();
       coreMat.dispose();
@@ -191,5 +241,11 @@ export default function HeroSculpture({ onFallback }: HeroSculptureProps) {
     };
   }, [onFallback]);
 
-  return <div ref={mountRef} className="h-full w-full" aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className="h-full w-full cursor-grab active:cursor-grabbing touch-none"
+      aria-hidden="true"
+    />
+  );
 }
