@@ -152,6 +152,24 @@ export function SelectedProjects({ onSelectProject, reducedMotion }: SelectedPro
             once: true,
           },
         });
+
+        const preview = row.querySelector<HTMLElement>('.project-preview-parallax');
+        if (preview) {
+          gsap.fromTo(
+            preview,
+            { y: 18 },
+            {
+              y: -18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            },
+          );
+        }
       });
     },
     { scope: sectionRef, dependencies: [reducedMotion] },
@@ -194,7 +212,7 @@ export function SelectedProjects({ onSelectProject, reducedMotion }: SelectedPro
                     e.preventDefault();
                     onSelectProject(project.slug, e.currentTarget);
                   }}
-                  className={`order-1 block no-underline lg:col-span-7 ${
+                  className={`project-preview-parallax order-1 block no-underline lg:col-span-7 ${
                     previewRight ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >

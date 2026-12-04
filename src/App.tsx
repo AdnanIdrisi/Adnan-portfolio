@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
@@ -12,6 +12,8 @@ import { PROJECTS } from './data/projects';
 import { useLenisGsap } from './hooks/useLenisGsap';
 import { useReducedMotion } from './hooks/useReducedMotion';
 
+const AmbientBackground = lazy(() => import('./components/AmbientBackground'));
+
 function getSlugFromLocation(): string | null {
   const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
   if (!match) return null;
@@ -22,9 +24,18 @@ function getSlugFromLocation(): string | null {
 export function App() {
   const reducedMotion = useReducedMotion();
   const [activeSlug, setActiveSlug] = useState<string | null>(() => getSlugFromLocation());
+  const [showAmbientBg, setShowAmbientBg] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   useLenisGsap(!reducedMotion);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setShowAmbientBg(false);
+      return;
+    }
+    setShowAmbientBg(window.matchMedia('(min-width: 768px)').matches);
+  }, [reducedMotion]);
 
   const activeProject = activeSlug ? PROJECTS.find((p) => p.slug === activeSlug) ?? null : null;
 
@@ -78,7 +89,13 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      {showAmbientBg && (
+        <Suspense fallback={null}>
+          <AmbientBackground />
+        </Suspense>
+      )}
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[var(--text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg-primary)]"
@@ -86,29 +103,31 @@ export function App() {
         Skip to content
       </a>
 
-      <Nav isDetailView={Boolean(activeProject)} onNavigateHome={navigateHome} />
+      <div className="relative z-10">
+        <Nav isDetailView={Boolean(activeProject)} onNavigateHome={navigateHome} />
 
-      <main id="main-content">
-        {activeProject ? (
-          <ProjectDetail
-            project={activeProject}
-            onReturnToProjects={() => navigateHome('projects')}
-            onNavigateProject={navigateProject}
-            reducedMotion={reducedMotion}
-          />
-        ) : (
-          <>
-            <Hero reducedMotion={reducedMotion} />
-            <About reducedMotion={reducedMotion} />
-            <SelectedProjects onSelectProject={openProject} reducedMotion={reducedMotion} />
-            <Skills />
-            <Experience reducedMotion={reducedMotion} />
-            <Contact />
-          </>
-        )}
-      </main>
+        <main id="main-content">
+          {activeProject ? (
+            <ProjectDetail
+              project={activeProject}
+              onReturnToProjects={() => navigateHome('projects')}
+              onNavigateProject={navigateProject}
+              reducedMotion={reducedMotion}
+            />
+          ) : (
+            <>
+              <Hero reducedMotion={reducedMotion} />
+              <About reducedMotion={reducedMotion} />
+              <SelectedProjects onSelectProject={openProject} reducedMotion={reducedMotion} />
+              <Skills />
+              <Experience reducedMotion={reducedMotion} />
+              <Contact />
+            </>
+          )}
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }
