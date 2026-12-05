@@ -16,43 +16,25 @@ function StaticGeometricFallback() {
     <svg
       viewBox="0 0 420 420"
       role="img"
-      aria-label="Abstract architectural geometric composition"
-      className="h-full w-full max-w-[360px]"
+      aria-label="Isometric architectural layers composition"
+      className="h-full w-full max-w-[340px]"
     >
-      <circle cx="210" cy="210" r="158" fill="none" stroke="#1A241E" strokeOpacity="0.18" strokeWidth="1" />
-      <ellipse
-        cx="210"
-        cy="210"
-        rx="168"
-        ry="76"
-        transform="rotate(-24 210 210)"
-        fill="none"
-        stroke="#C24D2C"
-        strokeWidth="1.5"
-      />
-      <ellipse
-        cx="210"
-        cy="210"
-        rx="145"
-        ry="62"
-        transform="rotate(34 210 210)"
-        fill="none"
-        stroke="#1A241E"
-        strokeOpacity="0.5"
-        strokeWidth="1.2"
-      />
-      <polygon
-        points="210,122 286,166 286,254 210,298 134,254 134,166"
-        fill="#EFEAE0"
-        stroke="#1A241E"
-        strokeOpacity="0.35"
-        strokeWidth="1.2"
-      />
-      <line x1="210" y1="122" x2="210" y2="298" stroke="#1A241E" strokeOpacity="0.2" />
-      <line x1="134" y1="166" x2="286" y2="254" stroke="#1A241E" strokeOpacity="0.2" />
-      <line x1="286" y1="166" x2="134" y2="254" stroke="#1A241E" strokeOpacity="0.2" />
-      <circle cx="362" cy="144" r="6" fill="#C24D2C" />
-      <circle cx="98" cy="128" r="5" fill="#1A241E" />
+      <line x1="210" y1="70" x2="210" y2="350" stroke="#C24D2C" strokeWidth="1.2" strokeDasharray="4 4" />
+      {[
+        { y: 278, s: 108, fill: '#EFEAE0', stroke: '#1A241E' },
+        { y: 238, s: 94, fill: '#FBF9F5', stroke: '#1A241E' },
+        { y: 198, s: 80, fill: '#1A241E', stroke: '#1A241E' },
+        { y: 158, s: 66, fill: '#FBF9F5', stroke: '#1A241E' },
+        { y: 118, s: 52, fill: '#EFEAE0', stroke: '#C24D2C' },
+      ].map((layer, i) => (
+        <polygon
+          key={i}
+          points={`210,${layer.y - layer.s * 0.45} ${210 + layer.s},${layer.y} 210,${layer.y + layer.s * 0.45} ${210 - layer.s},${layer.y}`}
+          fill={layer.fill}
+          stroke={layer.stroke}
+          strokeWidth="1.3"
+        />
+      ))}
     </svg>
   );
 }
