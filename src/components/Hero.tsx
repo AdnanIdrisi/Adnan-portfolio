@@ -136,9 +136,9 @@ export function Hero({ reducedMotion, onSelectProject }: HeroProps) {
           </div>
         </div>
 
-        {/* Right: Abstract 3D composition (no portrait) */}
+        {/* Right: Abstract 3D composition (no portrait, floating directly on canvas) */}
         <div className="hero-reveal lg:col-span-5">
-          <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
+          <div className="relative flex aspect-square max-h-[480px] w-full items-center justify-center">
             {use3D ? (
               <Suspense fallback={<StaticGeometricFallback />}>
                 <HeroSculpture
@@ -150,7 +150,7 @@ export function Hero({ reducedMotion, onSelectProject }: HeroProps) {
               <StaticGeometricFallback />
             )}
 
-            <span className="font-mono-meta pointer-events-none absolute bottom-3.5 left-4 text-[11px] text-[var(--text-secondary)]">
+            <span className="font-mono-meta pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10.5px] text-[var(--text-secondary)]">
               {use3D ? 'Project Graph · Drag or click node' : 'Systems · Architecture'}
             </span>
           </div>

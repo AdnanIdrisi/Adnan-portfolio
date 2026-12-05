@@ -30,7 +30,7 @@ const GRAPH_NODES: GraphNodeMeta[] = [
     label: '01 · Kodr Loveable',
     sublabel: 'LangGraph · K8s',
     slug: PROJECTS[0].slug,
-    position: [-1.75, 1.05, 0.55],
+    position: [-1.85, 1.05, 0.35],
     isProject: true,
   },
   {
@@ -38,7 +38,7 @@ const GRAPH_NODES: GraphNodeMeta[] = [
     label: '02 · RepoLens',
     sublabel: 'AST · Okapi BM25',
     slug: PROJECTS[1].slug,
-    position: [1.7, 0.9, -0.45],
+    position: [1.85, 0.95, -0.35],
     isProject: true,
   },
   {
@@ -46,7 +46,7 @@ const GRAPH_NODES: GraphNodeMeta[] = [
     label: '03 · Aether',
     sublabel: 'SSE · Excalidraw',
     slug: PROJECTS[2].slug,
-    position: [-1.55, -1.05, -0.5],
+    position: [-1.75, -0.85, -0.35],
     isProject: true,
   },
   {
@@ -54,20 +54,20 @@ const GRAPH_NODES: GraphNodeMeta[] = [
     label: '04 · Creator Support',
     sublabel: 'Razorpay · Redis',
     slug: PROJECTS[3].slug,
-    position: [1.65, -0.95, 0.6],
+    position: [1.8, -0.85, 0.4],
     isProject: true,
   },
   {
     id: 'ai',
     label: 'LangGraph / Gemini',
     sublabel: 'Agents',
-    position: [0.05, 1.65, -0.35],
+    position: [0, 1.8, -0.25],
   },
   {
     id: 'infra',
     label: 'Docker / K8s',
     sublabel: 'Runtime',
-    position: [-0.1, -1.6, 0.25],
+    position: [0, -1.65, 0.25],
   },
 ];
 
@@ -128,7 +128,7 @@ export default function HeroSculpture({ onSelectProject, onFallback }: HeroSculp
       0.1,
       50,
     );
-    camera.position.set(0, 0.15, 7.2);
+    camera.position.set(0, 0.1, 8.2);
 
     const ambient = new THREE.AmbientLight('#FBF9F5', 1.6);
     const keyLight = new THREE.DirectionalLight('#FFFFFF', 1.6);
