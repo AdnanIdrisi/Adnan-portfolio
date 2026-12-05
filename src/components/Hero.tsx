@@ -9,6 +9,7 @@ const HeroSculpture = lazy(() => import('./HeroSculpture'));
 
 interface HeroProps {
   reducedMotion: boolean;
+  onSelectProject: (slug: string, triggerEl?: HTMLElement | null) => void;
 }
 
 function StaticGeometricFallback() {
@@ -16,30 +17,26 @@ function StaticGeometricFallback() {
     <svg
       viewBox="0 0 420 420"
       role="img"
-      aria-label="Isometric architectural layers composition"
+      aria-label="System dependency graph illustration"
       className="h-full w-full max-w-[340px]"
     >
-      <line x1="210" y1="70" x2="210" y2="350" stroke="#C24D2C" strokeWidth="1.2" strokeDasharray="4 4" />
-      {[
-        { y: 278, s: 108, fill: '#EFEAE0', stroke: '#1A241E' },
-        { y: 238, s: 94, fill: '#FBF9F5', stroke: '#1A241E' },
-        { y: 198, s: 80, fill: '#1A241E', stroke: '#1A241E' },
-        { y: 158, s: 66, fill: '#FBF9F5', stroke: '#1A241E' },
-        { y: 118, s: 52, fill: '#EFEAE0', stroke: '#C24D2C' },
-      ].map((layer, i) => (
-        <polygon
-          key={i}
-          points={`210,${layer.y - layer.s * 0.45} ${210 + layer.s},${layer.y} 210,${layer.y + layer.s * 0.45} ${210 - layer.s},${layer.y}`}
-          fill={layer.fill}
-          stroke={layer.stroke}
-          strokeWidth="1.3"
-        />
-      ))}
+      <line x1="210" y1="210" x2="105" y2="120" stroke="#1A241E" strokeOpacity="0.28" strokeWidth="1.3" />
+      <line x1="210" y1="210" x2="315" y2="120" stroke="#1A241E" strokeOpacity="0.28" strokeWidth="1.3" />
+      <line x1="210" y1="210" x2="105" y2="300" stroke="#1A241E" strokeOpacity="0.28" strokeWidth="1.3" />
+      <line x1="210" y1="210" x2="315" y2="300" stroke="#1A241E" strokeOpacity="0.28" strokeWidth="1.3" />
+      <line x1="105" y1="120" x2="315" y2="120" stroke="#C24D2C" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="4 4" />
+      <line x1="105" y1="300" x2="315" y2="300" stroke="#C24D2C" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="4 4" />
+      <circle cx="210" cy="210" r="14" fill="#1A241E" />
+      <circle cx="210" cy="210" r="22" fill="none" stroke="#C24D2C" strokeWidth="1.4" />
+      <circle cx="105" cy="120" r="9" fill="#C24D2C" />
+      <circle cx="315" cy="120" r="9" fill="#C24D2C" />
+      <circle cx="105" cy="300" r="9" fill="#C24D2C" />
+      <circle cx="315" cy="300" r="9" fill="#C24D2C" />
     </svg>
   );
 }
 
-export function Hero({ reducedMotion }: HeroProps) {
+export function Hero({ reducedMotion, onSelectProject }: HeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const [use3D, setUse3D] = useState(false);
 
@@ -144,14 +141,17 @@ export function Hero({ reducedMotion }: HeroProps) {
           <div className="relative flex aspect-square max-h-[460px] w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45">
             {use3D ? (
               <Suspense fallback={<StaticGeometricFallback />}>
-                <HeroSculpture onFallback={() => setUse3D(false)} />
+                <HeroSculpture
+                  onSelectProject={onSelectProject}
+                  onFallback={() => setUse3D(false)}
+                />
               </Suspense>
             ) : (
               <StaticGeometricFallback />
             )}
 
             <span className="font-mono-meta pointer-events-none absolute bottom-3.5 left-4 text-[11px] text-[var(--text-secondary)]">
-              {use3D ? 'Systems · Drag to inspect' : 'Systems · Architecture'}
+              {use3D ? 'Project Graph · Drag or click node' : 'Systems · Architecture'}
             </span>
           </div>
         </div>

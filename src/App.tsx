@@ -131,7 +131,7 @@ export function App() {
             />
           ) : (
             <>
-              <Hero reducedMotion={reducedMotion} />
+              <Hero reducedMotion={reducedMotion} onSelectProject={openProject} />
               <About reducedMotion={reducedMotion} />
               <SelectedProjects onSelectProject={openProject} reducedMotion={reducedMotion} />
               <Skills />
