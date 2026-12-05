@@ -5,6 +5,7 @@ import { PROFILE } from '../data/profile';
 interface NavProps {
   isDetailView: boolean;
   onNavigateHome: (sectionId?: string) => void;
+  onScrollToSection: (sectionId: string) => void;
 }
 
 const NAV_LINKS = [
@@ -14,7 +15,7 @@ const NAV_LINKS = [
   { label: 'Contact', id: 'contact' },
 ];
 
-export function Nav({ isDetailView, onNavigateHome }: NavProps) {
+export function Nav({ isDetailView, onNavigateHome, onScrollToSection }: NavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -33,10 +34,13 @@ export function Nav({ isDetailView, onNavigateHome }: NavProps) {
   }, [isDetailView]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
     setMobileOpen(false);
     if (isDetailView) {
-      e.preventDefault();
       onNavigateHome(sectionId);
+    } else {
+      window.history.replaceState(null, '', `/#${sectionId}`);
+      onScrollToSection(sectionId);
     }
   };
 

@@ -30,7 +30,7 @@ export function App() {
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const mainRef = useRef<HTMLElement>(null);
 
-  useLenisGsap(!reducedMotion);
+  const { scrollToSection } = useLenisGsap(!reducedMotion);
 
   useGSAP(
     () => {
@@ -88,20 +88,25 @@ export function App() {
     setActiveSlug(slug);
   }, []);
 
-  const navigateHome = useCallback((sectionId?: string) => {
-    const targetUrl = sectionId ? `/#${sectionId}` : '/';
-    window.history.pushState({}, '', targetUrl);
-    setActiveSlug(null);
+  const navigateHome = useCallback(
+    (sectionId?: string) => {
+      const targetUrl = sectionId ? `/#${sectionId}` : '/';
+      window.history.pushState({}, '', targetUrl);
+      setActiveSlug(null);
 
-    requestAnimationFrame(() => {
-      if (sectionId) {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        lastTriggerRef.current?.focus({ preventScroll: true });
-      }
-    });
-  }, []);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (sectionId) {
+            scrollToSection(sectionId);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            lastTriggerRef.current?.focus({ preventScroll: true });
+          }
+        });
+      });
+    },
+    [scrollToSection],
+  );
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -119,7 +124,11 @@ export function App() {
       </a>
 
       <div className="relative z-10">
-        <Nav isDetailView={Boolean(activeProject)} onNavigateHome={navigateHome} />
+        <Nav
+          isDetailView={Boolean(activeProject)}
+          onNavigateHome={navigateHome}
+          onScrollToSection={scrollToSection}
+        />
 
         <main id="main-content" ref={mainRef}>
           {activeProject ? (
@@ -131,7 +140,11 @@ export function App() {
             />
           ) : (
             <>
-              <Hero reducedMotion={reducedMotion} onSelectProject={openProject} />
+              <Hero
+                reducedMotion={reducedMotion}
+                onSelectProject={openProject}
+                onScrollToProjects={() => scrollToSection('projects')}
+              />
               <About reducedMotion={reducedMotion} />
               <SelectedProjects onSelectProject={openProject} reducedMotion={reducedMotion} />
               <Skills />

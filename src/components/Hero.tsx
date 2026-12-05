@@ -10,6 +10,7 @@ const HeroSculpture = lazy(() => import('./HeroSculpture'));
 interface HeroProps {
   reducedMotion: boolean;
   onSelectProject: (slug: string, triggerEl?: HTMLElement | null) => void;
+  onScrollToProjects: () => void;
 }
 
 function StaticGeometricFallback() {
@@ -36,7 +37,7 @@ function StaticGeometricFallback() {
   );
 }
 
-export function Hero({ reducedMotion, onSelectProject }: HeroProps) {
+export function Hero({ reducedMotion, onSelectProject, onScrollToProjects }: HeroProps) {
   const rootRef = useRef<HTMLElement>(null);
   const [use3D, setUse3D] = useState(false);
 
@@ -95,6 +96,10 @@ export function Hero({ reducedMotion, onSelectProject }: HeroProps) {
             <Magnetic disabled={reducedMotion}>
               <a
                 href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onScrollToProjects();
+                }}
                 className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--text-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-primary)] no-underline transition-colors duration-200 hover:bg-[var(--accent)]"
               >
                 <span>Explore Projects</span>
